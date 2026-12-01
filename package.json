@@ -1,0 +1,17 @@
+{
+  "name": "x-fair-draw",
+  "version": "1.0.0",
+  "description": "Reproducible X repost drawing with verified drand randomness",
+  "private": true,
+  "engines": { "node": ">=20.18.1" },
+  "scripts": {
+    "draw": "node src/cli.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "drand-client": "1.4.2"
+  }
+}
