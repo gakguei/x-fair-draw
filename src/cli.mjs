@@ -145,9 +145,10 @@ async function main() {
       check(canonical(entrants) === canonical(result.manifest.entrants), '수집 자료와 확정 명단 불일치');
       check(snapshot.started_at === result.manifest.collection_started_at && snapshot.finished_at === result.manifest.collection_finished_at, '수집 시각 불일치');
     }
-    console.log(`서명·명단·당첨자 계산 검증 성공: @${result.winner.username} (${result.winner.id})\n사전 공개 시각, API 자료의 진위·완전성, 참가 자격은 이 오프라인 검증의 보증 범위가 아닙니다. 추첨 전에 게시된 해시와 비교하세요.`);
-    if (result.protocol === FIXED_ROUND_PROTOCOL) console.log('라운드 직접 지정 모드입니다. 이 검증 성공은 난수의 사전 비공개성이나 주최자의 사전 결과 선택 방지를 의미하지 않습니다.');
-    if (result.protocol === SCHEDULED_PROTOCOL) console.log('예약 시각 이후에 수집한 명단입니다. 명단 해시는 자정 전에 고정된 값이 아니며 사전 결과 선택 방지를 보장하지 않습니다.');
+    console.log(`검증 완료: 서명과 명단을 확인했으며, 다시 계산한 당첨자가 일치합니다. @${result.winner.username} (${result.winner.id})\n이 검증으로 API 명단의 누락 여부나 참가 자격, 자료를 처음 공개한 시각까지 확인할 수는 없습니다.`);
+    if (result.protocol === FIXED_ROUND_PROTOCOL) console.log('직접 지정한 라운드를 사용했습니다. 이미 공개된 난수라면 주최자가 명단 확정 전에 결과를 골랐는지까지 증명하지는 못합니다.');
+    if (result.protocol === SCHEDULED_PROTOCOL) console.log('자정 이후에 수집한 명단입니다. 명단 해시도 수집이 끝난 뒤 정해졌으므로, 사전에 명단을 고정했다는 증거는 아닙니다.');
+    if (result.protocol !== SCHEDULED_PROTOCOL) console.log('추첨 전에 공개된 해시와도 비교해 주세요.');
   } else throw new Error(`알 수 없는 명령: ${command}`);
 }
 
